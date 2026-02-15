@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Bookmark App
 
-## Getting Started
+Smart Bookmark App is a simple bookmark management application built using Next.js App Router and Supabase.  
+It allows users to securely manage their bookmarks using Google OAuth authentication.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Live Application
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Live URL: https://YOUR-VERCEL-URL.vercel.app
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The application can be tested by logging in with a Google account.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Features
 
-To learn more about Next.js, take a look at the following resources:
+- Google OAuth authentication (no email/password login)
+- Add bookmarks with title and URL
+- Bookmarks are private to each user
+- Real-time bookmark updates without page refresh
+- Delete bookmarks created by the logged-in user
+- Secure authentication and authorization
+- Deployed on Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tech Stack
 
-## Deploy on Vercel
+- Next.js (App Router)
+- Supabase
+  - Authentication (Google OAuth)
+  - PostgreSQL Database
+  - Realtime
+  - Row Level Security (RLS)
+- Tailwind CSS
+- Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Problems Faced and Solutions
+
+### Tailwind CSS styles not applying
+Initially, Tailwind styles were not reflecting in the UI.  
+This was fixed by correcting the PostCSS configuration and ensuring `globals.css` was properly imported in `layout.tsx`.
+
+---
+
+### Supabase insert and delete permissions failing
+Bookmark insert and delete operations were blocked due to missing security rules.  
+This was resolved by enabling Row Level Security and adding policies to ensure users can only access their own bookmarks.
+
+---
+
+### Realtime updates not working
+Bookmarks were not syncing across multiple tabs.  
+This was fixed by enabling Full Replica Identity on the bookmarks table and configuring Supabase Realtime subscriptions.
+
+---
+
+### Login and logout redirect issues
+After login or logout, navigation did not behave as expected.  
+This was resolved by configuring correct redirect URLs in Supabase Auth settings and handling authentication state in middleware.
+
